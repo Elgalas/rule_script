@@ -85,7 +85,7 @@ dns:
   fake-ip-range: 198.18.0.1/16
   fake-ip-range-v6: 'fc00::/18'
   fake-ip-filter-mode: 'blacklist'
-  fake-ip-filter: ['*.lan', '+.169cdn-agent.com', 'rule-set:private', 'rule-set:fakeip_filter']
+  fake-ip-filter: ['*.lan', 'elros.cn', '+.elros.cn', '+.169cdn-agent.com', 'rule-set:private', 'rule-set:fakeip_filter']
   proxy-server-nameserver: 
     - udp://127.0.0.1:1053
   default-nameserver: ['223.5.5.5', '119.29.29.29']
@@ -250,6 +250,13 @@ rule-providers:
     format: text
     url: 'https://raw.githubusercontent.com/Elgalas/rule_script/refs/heads/main/rule/Mihomo/other_proxy.list'
     path: './ruleset/my_other_proxy.list'
+  my_docker:
+    type: http
+    interval: 28800
+    behavior: classical
+    format: text
+    url: 'https://raw.githubusercontent.com/Elgalas/rule_script/refs/heads/main/rule/Mihomo/docker.list'
+    path: './ruleset/my_docker.list'
   my_ai:
     type: http
     interval: 28800
@@ -889,6 +896,7 @@ rules:
   - RULE-SET,my_subs,Subs
   # 其他需要代理的自定义域名
   - RULE-SET,my_other_proxy,默认代理
+  - RULE-SET,my_docker,Docker
   - RULE-SET,my_ai,AI
   - RULE-SET,my_linuxdo,Linuxdo
   # 成人内容分组
