@@ -74,6 +74,9 @@ foreignDNS:
     'https://dns.google/dns-query#默认代理',
   ]
 
+clash-for-android:
+  append-system-dns: false
+  
 dns:
   enable: true
   ipv6: true
@@ -82,10 +85,10 @@ dns:
   use-hosts: true
   use-system-hosts: true
   enhanced-mode: fake-ip
-  fake-ip-range: 198.18.0.1/16
+  fake-ip-range: 198.18.0.1/15
   fake-ip-range-v6: 'fc00::/18'
   fake-ip-filter-mode: 'blacklist'
-  fake-ip-filter: ['*.lan', 'elros.cn', '+.elros.cn', '+.169cdn-agent.com', 'rule-set:cn', 'rule-set:private', 'rule-set:fakeip_filter']
+  fake-ip-filter: ['+.lan', '+.elros.cn', '+.169cdn-agent.com', 'rule-set:private', 'rule-set:fakeip_filter', 'rule-set:cn', 'rule-set:my_linuxdo']
   proxy-server-nameserver: 
     - udp://127.0.0.1:1053
   default-nameserver: ['223.5.5.5', '119.29.29.29']
@@ -99,15 +102,6 @@ dns:
     'rule-set:cn':
       - '223.5.5.5'
       - '119.29.29.29'
-    "domain-suffix:tongji.edu.cn":
-      - 202.120.190.208
-      - 202.120.190.108
-      - 202.96.209.5
-      - 223.5.5.5
-      - 114.114.114.114
-      - 180.184.1.1
-      - 119.29.29.29
-      - 180.76.76.76
     'rule-set:my_linuxdo':
       - 'https://dns.alidns.com/dns-query'
       - 'https://doh.pub/dns-query'
